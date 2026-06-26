@@ -25,6 +25,7 @@ pipeline{
                 sh 'ls -la'
                 // sh  "cd demo && ls -la"
                 sh "mvn clean package -DskipTests"
+                   
                 }
             }
         }
