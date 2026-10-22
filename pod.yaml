@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: springboot-service
+  labels:
+    app: springboot-service
+spec:
+  containers:
+    - name: springboot-service
+      image: crpi-6n2ic4r2v6kp998k.cn-hangzhou.personal.cr.aliyuncs.com/devops1-mary/maryshen2025:5.0.0
+      ports:
+        - containerPort: 8080
