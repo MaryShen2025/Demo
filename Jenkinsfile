@@ -1,7 +1,7 @@
 pipeline{
     agent none
     tools{
-        maven 'maven'
+        maven 'Maven'
         jdk 'JDK17' 
     }
     stages{
