@@ -2,7 +2,7 @@ pipeline{
     agent none
     tools{
         maven 'Maven'
-        jdk 'JDK17' 
+        jdk 'temurin-17'
     }
     stages{
         stage('window'){
