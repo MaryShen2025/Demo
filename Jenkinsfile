@@ -1,41 +1,45 @@
-pipeline{
-    agent none
-    stages{
-        stage('window'){
-            agent {label 'win'}
-            tools {
-                maven 'Maven'
-                jdk 'JDK17'
+pipeline {
+    agent { label 'win'}
+    environment{
+        ALIYUN_LINK='crpi-6n2ic4r2v6kp998k.cn-hangzhou.personal.cr.aliyuncs.com'
+    }
+    tools{
+        maven "Maven"
+    }
+    stages {
+        stage('Check out!') {
+            steps {
+                git url:'https://github.com/MaryShen2025/Demo.git',branch:'main'
             }
-            steps{
-                bat 'echo window'
-                git url:"https://github.com/MaryShen2025/Demo.git",
-                    branch:"main",
-                    credentialsId:"1e78b6ee-2dcd-4228-b2f7-8f1eb5bc267b"
-                dir('demo'){
-                    bat 'mvn clean package -DskipTests'
+        }
+        
+         stage('Compile') {
+            steps {
+                dir('Demo'){
+                    echo 'Current directory is :${pwd()}'
+                    bat 'mvn compile'
+                    bat 'mvn package'
+                } 
+            }
+        }
+         stage('Build!') {
+            steps {
+                dir('Demo'){
+                    bat 'docker build -t myspringboot:8.0.0 .'
                 }
             }
         }
-        stage('linux'){
-            agent {label 'build001'}
-            tools {
-                maven 'Maven'
-                jdk 'JDK17'
-            }
-            steps{
-                sh 'pwd'
-                git url:"https://github.com/MaryShen2025/Demo.git",
-                    branch:"main",
-                    credentialsId:"1e78b6ee-2dcd-4228-b2f7-8f1eb5bc267b"
-                sh 'pwd'
-                sh 'ls -la'
-                dir('demo'){
-                    sh 'echo Linux'
-                    sh 'ls -la'
-                    sh 'mvn clean package -DskipTests'
+         stage('Push to ACR!') {
+            steps {
+                withCredentials([usernamePassword(credentialsId:'417f0983-b94b-4844-af63-73228704eff1',passwordVariable:'REGISTRY_PASS',usernameVariable:'REGISTRY_USER')]){
+                    bat 'echo %REGISTRY_PASS% | docker login --username %REGISTRY_USER% --password-stdin %ALIYUN_LINK%'
+                    bat 'docker tag myspringboot:latest crpi-6n2ic4r2v6kp998k.cn-hangzhou.personal.cr.aliyuncs.com/devops1-mary/spring-boot:3.0.0'
+                    bat 'docker push  crpi-6n2ic4r2v6kp998k.cn-hangzhou.personal.cr.aliyuncs.com/devops1-mary/spring-boot:3.0.0'
+                    
                 }
             }
         }
+        
+         
     }
 }
