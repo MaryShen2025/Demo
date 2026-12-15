@@ -20,10 +20,11 @@ pipeline{
             agent {label 'build001'}
             steps{
                sh 'pwd'
-               sh '''
-                    rm -rf Demo
-                    git clone -b main https://github.com/MaryShen2025/Demo.git
-                '''
+               steps {
+                    checkout scm
+                    sh 'pwd'
+                    sh 'ls -la'
+               }
                dir('demo'){
                
                 sh 'echo Linux'
