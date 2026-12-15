@@ -19,7 +19,11 @@ pipeline{
          stage('linux'){
             agent {label 'build001'}
             steps{
-               git url:"https://github.com/MaryShen2025/Demo.git",branch:"main",credentialsId:"1e78b6ee-2dcd-4228-b2f7-8f1eb5bc267b"
+               sh 'pwd'
+               sh '''
+                    rm -rf Demo
+                    git clone -b main https://github.com/MaryShen2025/Demo.git
+                '''
                dir('demo'){
                
                 sh 'echo Linux'
