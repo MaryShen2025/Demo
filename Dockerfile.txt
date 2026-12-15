@@ -1,4 +1,4 @@
-//ARG v1=17
+
 FROM eclipse-temurin:21-jdk
 COPY ./target/*.jar* .jar
 EXPOSE 9090 
