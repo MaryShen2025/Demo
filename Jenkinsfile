@@ -23,7 +23,7 @@ pipeline{
             }
             steps{
                 sh 'pwd'
-                checkout scm
+                // checkout scm
                 sh 'pwd'
                 sh 'ls -la'
                 dir('demo'){
