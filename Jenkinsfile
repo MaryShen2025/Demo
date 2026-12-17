@@ -34,8 +34,7 @@ pipeline {
                 withCredentials([usernamePassword(credentialsId:'417f0983-b94b-4844-af63-73228704eff1',passwordVariable:'REGISTRY_PASS',usernameVariable:'REGISTRY_USER')]){
                     bat 'echo %REGISTRY_PASS% | docker login --username %REGISTRY_USER% --password-stdin %ALIYUN_LINK%'
                     bat 'docker tag myspringboot:latest crpi-6n2ic4r2v6kp998k.cn-hangzhou.personal.cr.aliyuncs.com/devops1-mary/spring-boot:3.0.0'
-                    bat 'docker push  crpi-6n2ic4r2v6kp998k.cn-hangzhou.personal.cr.aliyuncs.com/devops1-mary/spring-boot:3.0.0'
-                    
+                    bat 'docker push  crpi-6n2ic4r2v6kp998k.cn-hangzhou.personal.cr.aliyuncs.com/devops1-mary/spring-boot:3.0.0'                   
                 }
             }
         }
